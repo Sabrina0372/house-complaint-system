@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Rent Complaint System</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Website Header -->
+        <div class="header">
+            <h1>🏠 House Rent Complaint System</h1>
+            <p>Submit and manage your house complaints easily</p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="login-box">
+            <h2>Login to Your Account</h2>
+            
+             <form action="php/login.php" method="POST" id="loginForm">
+           
+                <!-- User Type Selection -->
+                <div class="form-group">
+                    <label for="userType">I am a:</label>
+                    <select id="userType" name="userType" required>
+                        <option value="">Select User Type</option>
+                        <option value="tenant">Tenant (বাসিন্দা)</option>
+                        <option value="admin">Admin (মালিক)</option>
+                        <option value="staff">Staff (কর্মী)</option>
+                    </select>
+                </div>
+
+                <!-- Username -->
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+
+            <!-- Demo Accounts Info -->
+            <div class="demo-accounts">
+                <h3>Demo Accounts:</h3>
+                <p><strong>Tenant:</strong> username: tenant1, password: 123</p>
+                <p><strong>Admin:</strong> username: admin1, password: 123</p>
+                <p><strong>Staff:</strong> username: staff1, password: 123</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript for form handling
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userType = document.getElementById('userType').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if(!userType || !username || !password) {
+                alert('Please fill all fields!');
+                return;
+            }
+            
+            // Simple login check (in real project, this would be server-side)
+            if((username === 'tenant1' && password === '123') ||
+               (username === 'admin1' && password === '123') ||
+               (username === 'staff1' && password === '123')) {
+               
+                alert('Login Successful! Redirecting...');
+                
+                // Redirect based on user type
+                if(userType === 'tenant') {
+                    window.location.href = 'php/tenant.php';
+                } else if(userType === 'admin') {
+                    window.location.href = 'php/admin.php';
+                } else if(userType === 'staff') {
+                    window.location.href = 'php/staff.php';
+                }
+            } else {
+                alert('Invalid username or password! Try: tenant1/123, admin1/123, staff1/123');
+            }
+        });
+    </script>
+</body>
+</html>
